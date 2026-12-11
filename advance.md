@@ -118,6 +118,10 @@
   - Se retiraron [`DeliveryMarquee.tsx`](src/components/DeliveryMarquee.tsx) y [`GuatireModal.tsx`](src/components/GuatireModal.tsx) de [`Home.tsx`](src/pages/Home.tsx), limitando nuevamente la cobertura visible a Higuerote.
 - **Actualización de Navegación ([`Navbar.tsx`](src/components/Navbar.tsx)):**
   - Se eliminaron los enlaces `#super-promos` y `#promos` tanto en la barra de escritorio como en el menú móvil, dejando únicamente `Inicio`, `Menú` y `Haz tu pedido`.
+- **Control de Caché y Recarga Automática en Producción:**
+  - **Nginx ([`nginx.conf`](nginx.conf)):** Reglas estrictas `Cache-Control: no-store, no-cache, must-revalidate, max-age=0` para `index.html` y `version.json`, manteniendo caché de 1 año solo para `/assets/` con hash.
+  - **Meta Tags ([`index.html`](index.html)):** Cabeceras `Cache-Control`, `Pragma` y `Expires` para WebViews móviles.
+  - **Manifiesto de Versión ([`vite.config.ts`](vite.config.ts) y [`App.tsx`](src/App.tsx)):** Generación automática de `dist/version.json` por build y verificación en el cliente al abrir o volver a la pestaña (`visibilitychange`) para recargar automáticamente ante un nuevo despliegue.
 
 ---
 
