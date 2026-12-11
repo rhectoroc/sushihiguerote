@@ -33,8 +33,6 @@ export const Navbar = () => {
         {/* Desktop Links */}
         <ul className="nav-links">
           <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#super-promos">Super Promos</a></li>
-          <li><a href="#promos">Promociones</a></li>
           <li><a href="#menu">Menú</a></li>
           <motion.li whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="nav-order-btn">
@@ -64,8 +62,6 @@ export const Navbar = () => {
           >
             <ul className="mobile-nav-links">
               <li><a href="#inicio" onClick={closeMobileMenu}>Inicio</a></li>
-              <li><a href="#super-promos" onClick={closeMobileMenu}>Super Promos</a></li>
-              <li><a href="#promos" onClick={closeMobileMenu}>Promociones</a></li>
               <li><a href="#menu" onClick={closeMobileMenu}>Menú</a></li>
               <li>
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="nav-order-btn mobile-cta" onClick={closeMobileMenu}>

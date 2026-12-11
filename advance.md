@@ -1,13 +1,13 @@
 # 🍣 Sushihiguerote - Memoria Técnica de Avances (Advance)
 
-**Última actualización:** 07 de Octubre, 2026  
+**Última actualización:** 10 de Diciembre, 2026  
 **Repositorio:** `https://github.com/rhectoroc/sushihiguerote.git`  
 **Rama:** `main`  
 **Despliegue:** Easypanel (Docker + Nginx multi-stage)
 
 ---
 
-## 📌 Resumen de lo Realizado Hoy
+## 📌 Resumen de lo Realizado
 
 ### 1. Inicialización y Despliegue de la Aplicación
 - **Stack Base:** React 19 + TypeScript + Vite + Hono (Backend API) + Framer Motion + Lucide React + Swiper v14.
@@ -68,23 +68,56 @@
 
 ---
 
-### 5. Lanzamiento y Anuncio de Delivery en Guatire
-- **Componente Marquee Ticker ([`DeliveryMarquee.tsx`](src/components/DeliveryMarquee.tsx)):**
-  - Cinta continua infinita situada estratégicamente entre el Hero y las Super Promos.
-  - Íconos interactivos de moto (`Bike`), fuegos (`Flame`), destellos (`Sparkles`) y ubicación (`MapPin`).
-  - Pausa de scroll al pasar el cursor (`hover`) y botón de acción rápida para ordenar a Guatire.
-- **Componente Modal Emergente ([`GuatireModal.tsx`](src/components/GuatireModal.tsx)):**
-  - Pop-up estilizado con estética cyberpunk/japonesa, borde superior neón y badge pulsante.
-  - Se activa automáticamente a los 1.2s de ingresar a la página si el usuario no lo ha cerrado previamente en la sesión (`sessionStorage`).
-  - Botón de llamado a la acción con enlace directo a WhatsApp pre-configurado para pedidos en Guatire.
-  - Botón alternativo para cerrar y scrollear suavemente a `#super-promos`.
-- **Integración y Estilos:**
-  - Registrado en [`Home.tsx`](src/pages/Home.tsx) y estilos responsivos aplicados en [`index.css`](src/index.css).
-- **Optimización Responsive Integral:**
-  - **Ventana Emergente Guatire:** Diseño ultra-compacto para móviles, con `max-height: calc(100dvh - 1.5rem)`, scroll vertical suave invisible, tipografía y paddings reducidos en pantallas pequeñas para evitar que se vea alargada o desborde.
-  - **Cursor Personalizado:** Elevación de `z-index` al máximo nivel (`2147483647`) para asegurar visibilidad constante sobre cualquier capa o modal.
-  - **Hero & Secciones:** Soporte para Dynamic Viewport Units (`100dvh`), reducción del relleno vertical excesivo en secciones de `7rem` a `3.5rem` / `2.75rem` en teléfonos.
-  - **Swipers & Menú:** Proporciones adaptativas en móvil para Super Promos y Promociones Coverflow, y distribución fluida a 1 columna en pantallas `< 600px`.
+### 5. Lanzamiento de Delivery en Guatire
+- **Cinta Continua / Marquee Ticker ([`DeliveryMarquee.tsx`](src/components/DeliveryMarquee.tsx)):**
+  - Barra animada horizontal situada estratégicamente entre el Hero y las Super Promos.
+  - Íconos interactivos (`Bike`, `Flame`, `Sparkles`, `MapPin`) y mensajes rotativos en loop continuo.
+  - Pausa automática de desplazamiento al interactuar (`hover`).
+  - Botón de acción rápida *"Pedir a Guatire"* con enlace personalizado a WhatsApp.
+  - Evento de clic en la cinta configurado para abrir el modal informativo.
+- **Ventana Emergente / Modal de Bienvenida ([`GuatireModal.tsx`](src/components/GuatireModal.tsx)):**
+  - Pop-up informativo diseñado con glassmorphism oscuro, borde superior de neón rojo y badge pulsante (`¡NUEVA ZONA DE COBERTURA! 🛵`).
+  - Activación automática diferida a los 1.2s de ingresar a la página si no ha sido cerrado previamente en la sesión (`sessionStorage`).
+  - Botón principal de llamada a la acción con mensaje pre-cargado para WhatsApp:  
+    `"Hola! Quiero hacer un pedido con delivery en Guatire 🍣🛵"`.
+  - Botón secundario para cerrar la ventana y realizar scroll suave hacia la sección `#super-promos`.
+- **Corrección de Visibilidad del Cursor (`CustomCursor.tsx`):**
+  - Se identificó colisión de `z-index` entre el cursor personalizado y el fondo de la ventana emergente.
+  - Elevación de prioridad del cursor a `z-index: 2147483647` (máximo nivel del estándar CSS) y ajuste del modal a `99999`, garantizando visibilidad total y comportamiento hover fluido sobre todos los elementos interactivos.
+
+---
+
+### 6. Optimización Responsive Integral en toda la Web
+- **Optimización de la Ventana Emergente Guatire en Móviles:**
+  - Eliminación de dimensiones excesivamente alargadas mediante `max-height: calc(100dvh - 1.5rem)`.
+  - Desplazamiento vertical interno suave e invisible (`scrollbar-width: none`).
+  - Reducción ergonómica del padding interno en móviles (`1.25rem 1rem 1rem`).
+  - Adaptación de fuentes y espaciados de la lista de características para lectura rápida en pantallas pequeñas sin saturación visual.
+- **Espaciados Verticales de Secciones:**
+  - Reducción del padding entre secciones en dispositivos móviles de `7rem` (112px) a `3.5rem` / `2.75rem`, eliminando vacíos innecesarios.
+- **Escalabilidad Tipográfica:**
+  - Encabezados de secciones adaptados dinámicamente de `3.5rem` a `2.4rem` / `2.0rem` / `1.8rem` en smartphones.
+  - Subtítulos ajustados para no sobrecargar el ancho de pantalla.
+- **Hero & Dynamic Viewport (`100dvh`):**
+  - Migración a unidades `100dvh` en móviles para prevenir saltos de layout cuando se muestra u oculta la barra de direcciones del navegador.
+- **Swipers 3D en Teléfonos Pequeños:**
+  - Dimensiones adaptadas a `245x470px` (Super Promos) y `230x440px` (Coverflow) en resoluciones `< 480px`, asegurando márgenes laterales limpios.
+- **Menú Grid & Modales de Imagen:**
+  - Distribución a 1 columna centrada en pantallas menores a 600px.
+  - Reposicionamiento del botón de cierre y botones de compra en el modal de imágenes para fácil toque con el pulgar.
+- **Navbar Móvil:**
+  - Escala de logo optimizada (44px) y ajuste de altura del menú desplegable (`mobile-menu-overlay`) para evitar solapamientos con cabeceras de sistema.
+
+---
+
+### 7. Limpieza Temporal de Promociones y Desactivación de Delivery en Guatire (10 de Dic, 2026)
+- **Retiro de Promociones en Vista Principal ([`Home.tsx`](src/pages/Home.tsx)):**
+  - Se removieron temporalmente las secciones **Super Promos** (`CardsSwiper`) y **Promociones** (`CoverflowSwiper`) a la espera de las nuevas imágenes/actualizaciones.
+  - Se mantienen los archivos de componentes intactos para su rápida reactivación.
+- **Desactivación de Anuncio y Banner de Guatire:**
+  - Se retiraron [`DeliveryMarquee.tsx`](src/components/DeliveryMarquee.tsx) y [`GuatireModal.tsx`](src/components/GuatireModal.tsx) de [`Home.tsx`](src/pages/Home.tsx), limitando nuevamente la cobertura visible a Higuerote.
+- **Actualización de Navegación ([`Navbar.tsx`](src/components/Navbar.tsx)):**
+  - Se eliminaron los enlaces `#super-promos` y `#promos` tanto en la barra de escritorio como en el menú móvil, dejando únicamente `Inicio`, `Menú` y `Haz tu pedido`.
 
 ---
 
